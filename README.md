@@ -1,6 +1,6 @@
 # py-ledger-core
 
-[![CI](https://github.com/loja-01/py-ledger-core/actions/workflows/ci.yml/badge.svg)](https://github.com/loja-01/py-ledger-core/actions/workflows/ci.yml)
+[![CI](https://github.com/MarianaDuartePenha/py-ledger-core/actions/workflows/ci.yml/badge.svg)](https://github.com/MarianaDuartePenha/py-ledger-core/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 

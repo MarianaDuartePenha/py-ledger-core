@@ -47,7 +47,7 @@ git grep -nE '\b[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}\b' $(git rev-list --all
 2. **Torne o artefato privado**: remova o link público, revogue o compartilhamento e,
    se necessário, torne o repositório privado.
    ```bash
-   gh repo edit loja-01/py-ledger-core --visibility private --accept-visibility-change-consequences
+   gh repo edit MarianaDuartePenha/py-ledger-core --visibility private --accept-visibility-change-consequences
    ```
 3. **Remova o arquivo do HEAD** (sem apagar o histórico ainda):
    ```bash
