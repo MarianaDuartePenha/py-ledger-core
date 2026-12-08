@@ -79,9 +79,7 @@ def test_description_is_parameterized(tmp_path: Path) -> None:
         rows = tuple(repository.iter_transactions())
         assert rows[0].description == malicious
         # A tabela continua existindo e aceitando escrita.
-        repository.add(
-            build_entry(debits=[brl("2.00")], credits=[brl("2.00")])
-        )
+        repository.add(build_entry(debits=[brl("2.00")], credits=[brl("2.00")]))
         assert len(tuple(repository.iter_transactions())) == 4
 
 

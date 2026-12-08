@@ -81,9 +81,7 @@ def test_mirror_for_reversal() -> None:
     transaction = _transaction()
     moment = datetime(2025, 2, 1, tzinfo=UTC)
     reversal_entry = uuid4()
-    mirror = transaction.mirror_for_reversal(
-        reversal_entry_id=reversal_entry, reversed_at=moment
-    )
+    mirror = transaction.mirror_for_reversal(reversal_entry_id=reversal_entry, reversed_at=moment)
     assert mirror.id != transaction.id
     assert mirror.entry_id == reversal_entry
     assert mirror.side is EntrySide.CREDIT

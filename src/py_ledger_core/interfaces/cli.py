@@ -101,9 +101,7 @@ def _render_export(transactions: Sequence[Transaction], fmt: str, output: TextIO
         writer.writerow(item.as_dict())
 
 
-def _export_to_file(
-    transactions: Sequence[Transaction], fmt: str, target: Path
-) -> None:
+def _export_to_file(transactions: Sequence[Transaction], fmt: str, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", encoding="utf-8", newline="") as handle:
         _render_export(transactions, fmt, handle)

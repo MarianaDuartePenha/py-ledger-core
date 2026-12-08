@@ -36,9 +36,7 @@ class PostEntry:
             occurred_at=command.occurred_at,
         )
         self.repository.add(legs)
-        total = sum(
-            (money.amount for money in command.debits), Decimal("0")
-        )
+        total = sum((money.amount for money in command.debits), Decimal("0"))
         currency = command.debits[0].currency
         return PostedEntry(
             entry_id=legs[0].entry_id,

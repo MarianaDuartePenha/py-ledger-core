@@ -59,9 +59,7 @@ def test_get_balance_empty() -> None:
 
 def test_get_balance_counts_and_filters_currency() -> None:
     repository = InMemoryLedgerRepository()
-    PostEntry(repository).execute(
-        PostEntryCommand(debits=(brl("50.00"),), credits=(brl("50.00"),))
-    )
+    PostEntry(repository).execute(PostEntryCommand(debits=(brl("50.00"),), credits=(brl("50.00"),)))
     PostEntry(repository).execute(
         PostEntryCommand(
             debits=(Money(Decimal("10.00"), "USD"),),
@@ -115,8 +113,6 @@ def test_command_requires_tuples() -> None:
 
 def test_in_memory_repository_clear() -> None:
     repository = InMemoryLedgerRepository()
-    PostEntry(repository).execute(
-        PostEntryCommand(debits=(brl("1.00"),), credits=(brl("1.00"),))
-    )
+    PostEntry(repository).execute(PostEntryCommand(debits=(brl("1.00"),), credits=(brl("1.00"),)))
     repository.clear()
     assert tuple(repository.iter_transactions()) == ()

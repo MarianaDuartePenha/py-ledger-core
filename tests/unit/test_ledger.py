@@ -46,9 +46,7 @@ def test_multiple_legs_must_balance() -> None:
 
 def test_unbalanced_entry_is_rejected() -> None:
     ledger = Ledger()
-    with pytest.raises(
-        UnbalancedEntryError, match=r"débito BRL 100\.00 != crédito BRL 90\.00"
-    ):
+    with pytest.raises(UnbalancedEntryError, match=r"débito BRL 100\.00 != crédito BRL 90\.00"):
         ledger.post(debits=[brl("100.00")], credits=[brl("90.00")])
     assert len(ledger) == 0
 
@@ -94,9 +92,7 @@ def test_balance_is_credits_minus_debits_per_currency() -> None:
 
 
 def test_balance_of_filters_currency() -> None:
-    transactions = build_entry(
-        debits=[brl("10.00")], credits=[brl("10.00")]
-    )
+    transactions = build_entry(debits=[brl("10.00")], credits=[brl("10.00")])
     assert balance_of(transactions, "BRL") == Money.zero()
     assert balance_of(transactions, "USD") == Money.zero("USD")
 

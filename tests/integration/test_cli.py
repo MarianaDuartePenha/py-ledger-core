@@ -33,9 +33,7 @@ def test_post_and_balance(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
     assert "transações: 2" in output
 
 
-def test_post_unbalanced_returns_error(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_post_unbalanced_returns_error(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert _post(tmp_path / "ledger.db", "100.00", "90.00") == 2
     assert "erro de domínio" in capsys.readouterr().err
 
@@ -54,9 +52,7 @@ def test_reverse_flow(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> Non
     assert "já estornado" in capsys.readouterr().err
 
 
-def test_reverse_invalid_uuid(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_reverse_invalid_uuid(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main([*_base(tmp_path / "ledger.db"), "reverse", "--entry-id", "x"]) == 2
     assert "inválido" in capsys.readouterr().err
 
@@ -75,9 +71,7 @@ def test_export_csv_to_file(tmp_path: Path) -> None:
     db = tmp_path / "ledger.db"
     target = tmp_path / "out" / "ledger.csv"
     assert _post(db) == 0
-    assert (
-        main([*_base(db), "export", "--format", "csv", "--output", str(target)]) == 0
-    )
+    assert main([*_base(db), "export", "--format", "csv", "--output", str(target)]) == 0
     with target.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2
@@ -90,16 +84,12 @@ def test_export_empty_json(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -
     assert json.loads(capsys.readouterr().out) == []
 
 
-def test_invalid_amount_returns_two(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_invalid_amount_returns_two(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert _post(tmp_path / "ledger.db", "abc", "abc") == 2
     assert "erro" in capsys.readouterr().err
 
 
-def test_invalid_datetime_returns_two(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_invalid_datetime_returns_two(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     code = main(
         [
             *_base(tmp_path / "ledger.db"),
@@ -141,9 +131,7 @@ def test_composition_root(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
 
 
 def test_settings_from_env() -> None:
-    settings = Settings.from_env(
-        {"PY_LEDGER_DB_PATH": ":memory:", "PY_LEDGER_CURRENCY": "usd"}
-    )
+    settings = Settings.from_env({"PY_LEDGER_DB_PATH": ":memory:", "PY_LEDGER_CURRENCY": "usd"})
     assert settings.db_path == ":memory:"
     assert settings.default_currency == "usd"
     assert Settings.from_env({}).db_path == "data/ledger.db"

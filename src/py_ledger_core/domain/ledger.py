@@ -183,9 +183,7 @@ class Ledger:
 
     def is_reversed(self, entry_id: UUID) -> bool:
         """Informa se o lançamento já foi estornado."""
-        return any(
-            item.status is TransactionStatus.REVERSED for item in self.entry(entry_id)
-        )
+        return any(item.status is TransactionStatus.REVERSED for item in self.entry(entry_id))
 
     def balance(self, currency: str = "BRL") -> Money:
         """Saldo líquido (créditos - débitos) na moeda informada."""

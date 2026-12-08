@@ -39,11 +39,7 @@ class PostedEntry:
         """Soma dos débitos do lançamento."""
         return Money(
             sum(
-                (
-                    item.amount.amount
-                    for item in self.transactions
-                    if item.side is EntrySide.DEBIT
-                ),
+                (item.amount.amount for item in self.transactions if item.side is EntrySide.DEBIT),
                 Decimal("0"),
             ),
             self.total.currency,
