@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: lint, types, tests, security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv==0.13.10
+
+      - name: Install project
+        run: uv pip install --system -e ".[dev]"
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Mypy
+        run: mypy src
+
+      - name: Pytest + cobertura
+        run: pytest
+
+      - name: Bandit
+        run: bandit -q -r src
+
+      - name: pip-audit
+        run: |
+          pip install pip-audit
+          pip-audit
+
+      - name: Scanner de segredos (grep)
+        run: |
+          if git grep -nE '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC) PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]+)' -- . ':!*.md'; then
+            echo "Possível segredo encontrado no repositório."
+            exit 1
+          fi
+          echo "Nenhum segredo óbvio encontrado."

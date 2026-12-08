@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+# Contexto mínimo: nada de venv, db, export ou histórico local.
+.venv
+.venv/**
+data
+data/**
+exports
+exports/**
+**/__pycache__
+**/*.pyc
+.git
+.git/**
+.github
+docs
+tests
+.coverage
+.mypy_cache
+.pytest_cache
+.ruff_cache
